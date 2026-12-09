@@ -1,0 +1,73 @@
+# ATM hack ("Hackeo de cajero automático"). Rules and measurements: src/docs/puzzle_catalog.md.
+# Everything is judged on brightness only (the brightest channel of each pixel, 0–255):
+# the puzzle's colors change between attempts, so no hue is ever used.
+display_name: "ATM hack"
+category: "Heists"        # panel section it is listed under
+
+# Whole puzzle panel inside the Roblox client area, measured at 1920×1080.
+region: {x: 692, y: 223, width: 536, height: 630}
+
+timeout_s: 90.0
+max_fps: 240              # as fast as capture allows (~100–150 fps with mss)
+
+# Everything below is in pixels relative to the region, at the base resolution.
+header:
+  box: {x: 293, y: 37, width: 147, height: 32}   # box with the target codes
+  text_delta: 15          # to find the codes: pixels this much brighter than the box's median
+                          # (pending codes are only ~35 brighter at 1080p, less when smaller)
+  text_level: 0.5         # each code's shape: pixels past this fraction of the way from the
+                          # box to the code's brightest pixels (cuts the current code's glow)
+  min_code_pixels: 20
+  check_every_s: 0.25     # how often to look for new codes (a new round)
+
+grid:
+  area: {x: 0, y: 107, width: 536, height: 470}
+  border_min: 90          # cell borders are at least this bright (background ≤ ~70)
+  line_fraction: 0.6      # a vertical border covers at least 60 % of the area height
+  line_max_gap: 2
+  min_cell_height: 20
+  pitch_tolerance: 0.15   # rows must be evenly spaced (±15 %)
+  text_inset: {x: 8, y: 6}
+  border_corner: 4        # skip this many pixels at the rounded corners of a border
+  border_coverage: 0.8    # a cell border counts as visible when this much of its height shows
+  intact_fraction: 0.9    # cells with both borders visible: 100 % normally, ≤ 56 % when covered
+
+cells:
+  inset: 6
+  filled_min: 150         # a filled cell (highlight or finished code) is this bright...
+  filled_fraction: 0.6    # ...over this share of its interior (other cells ≤ 0.15)
+  mark_delta: 20          # wrong-press mark: interior this much brighter than the column's usual
+                          # (measured: marks ~102, usual cells 68–88)
+
+matching:
+  shape_height: 24
+  shape_width: 72
+  upscale: 2              # enlarge header and cell text before binarizing (helps below 1080p)
+  min_score: 0.6          # IoU; at 1080p right matches score ≥ 0.75, the next best ≤ 0.55
+  layout_change_iou: 0.8  # header shapes below this vs the cached ones → new codes, read again
+
+progress:
+  confirm_frames: 3       # frames a new column must show a filled cell before it counts as active
+  locked_s: 0.3           # a filled cell that does not move for this long is a finished code
+
+timing:
+  key: "space"
+  key_hold_s: 0.02
+  latency_ms: 30          # capture + input delay; calibrate in game (see the debug log)
+  auto_adjust_latency: true   # after a miss, shift the latency by the rows it was early/late
+  max_latency_ms: 150
+  phase: 0.5              # aim at the middle of the target row's time window
+  # the highlight's order changes between attempts (top to bottom, zigzag, ...): it is learned
+  history_s: 2.0          # row changes used to estimate the step period
+  min_steps: 6            # steps seen before trusting the period
+  max_jitter: 0.25        # changes straying more than this (in steps) from a regular grid → not trusted
+  confirmations: 2        # times a "row A is followed by row B" link must be seen (about 2 laps)
+  flicker_fraction: 0.4   # a change shorter than this part of a step is a flicker
+  commit_frames: 2        # commit to a press when it is due within this many frames
+  confirm_min_s: 0.05     # time after a press (plus latency) before judging it
+  confirm_timeout_s: 1.0
+
+attempt:
+  start_timeout_s: 3.0    # wait this long for the puzzle to appear after activating
+  lost_timeout_s: 0.4     # grid hidden or covered this long → the puzzle ended
+  max_misses: 2           # the game locks you out on the 3rd wrong press: stop before it

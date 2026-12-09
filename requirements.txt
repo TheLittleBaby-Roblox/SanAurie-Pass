@@ -1,0 +1,25 @@
+# PyTorch with CUDA (RTX 3060, driver with CUDA 13.3); used by EasyOCR and ultralytics.
+# Pinned versions: without them pip may pick the newer CPU-only build from PyPI.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0
+torchvision==0.29.2
+
+# UI and hotkeys
+PyQt6>=6.6
+pynput>=1.7
+
+# Capture and vision
+mss>=9.0
+opencv-python>=4.9
+numpy>=1.26
+easyocr>=1.7
+ultralytics>=8.3
+
+# Simulated input
+pydirectinput>=1.0.4
+
+# Configuration
+PyYAML>=6.0
+
+# Testing
+pytest>=8.0

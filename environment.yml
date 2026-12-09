@@ -1,0 +1,10 @@
+# Conda environment for the assistant, local to the project:
+#   conda env create -f environment.yml -p ./env
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - -r requirements.txt

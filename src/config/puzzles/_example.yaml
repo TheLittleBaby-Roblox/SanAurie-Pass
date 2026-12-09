@@ -1,0 +1,24 @@
+# Puzzle config template. Files starting with "_" are not loaded.
+# Copy as config/puzzles/<name>.yaml, where <name> is the solver's `name` attribute.
+
+display_name: "Example"
+category: "Heists"        # panel section it is listed under (default: Heists)
+
+# Puzzle region inside the Roblox client area, in pixels measured
+# at window.base_resolution (see config/settings.yaml).
+region:
+  x: 760
+  y: 340
+  width: 400
+  height: 400
+
+# Overrides settings.yaml > solver for this puzzle only (optional).
+timeout_s: 20.0
+max_fps: 60
+
+# From here on, whatever each solver needs: HSV colors, thresholds, etc.
+colors:
+  target_hsv_low: [35, 80, 80]
+  target_hsv_high: [85, 255, 255]
+thresholds:
+  min_area_px: 120

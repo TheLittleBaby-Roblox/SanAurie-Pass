@@ -1,0 +1,16 @@
+# Local conda environment
+env/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model weights (too heavy)
+src/models/*.pt
+src/models/*.pth
+
+# Raw captures and debug output
+src/data/captures/*
+!src/data/captures/.gitkeep
+src/debug/

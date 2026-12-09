@@ -1,0 +1,45 @@
+# General assistant settings.
+# Key format (pynput): a single character ("a") or a name in <> ("<f12>", "<ctrl>"),
+# combinations joined with "+" ("<ctrl>+<shift>+1").
+
+hotkeys:
+  panic: "<f12>"          # immediate stop; always active
+  calibrate: "<f2>"       # find the Roblox window (not F11: Roblox uses it for fullscreen)
+  toggle_panel: "<f9>"    # show/hide the panel
+  solvers:                # one key per solver (name from config/puzzles/<name>.yaml)
+    atm_hack: "<f1>"
+
+window:
+  title: "Roblox"                  # exact title of the client window
+  base_resolution: [1920, 1080]    # resolution the regions in config/puzzles/ were measured at
+
+solver:
+  timeout_s: 30.0          # max duration of one attempt
+  max_fps: 30              # frames-per-second cap for the loop
+  focus_delay_s: 0.15      # wait after bringing Roblox to the front before starting
+
+input:
+  require_foreground: true # send nothing unless Roblox is the active window
+  click_hold_s: 0.03       # time between button down and up
+  key_hold_s: 0.03         # time between key down and up
+  move_settle_s: 0.01      # wait after moving the mouse (Roblox needs to register the hover)
+  failsafe: true           # pydirectinput: mouse in the (0, 0) corner aborts
+
+panel:
+  opacity: 0.88
+  position: [24, 24]       # top-left corner on screen
+  width: 240
+
+debug:
+  enabled: false           # or start with: python src/main.py --debug
+  output_dir: "debug"      # one folder per attempt: log.tsv, events.log, snapshots, last_frames/
+  save_every_n_frames: 0   # also save every Nth frame live (0 = off; saving slows the loop)
+  buffer_frames: 200       # black box: last frames kept in memory (~1 MB each), saved at the end
+
+record:
+  output_dir: "data/captures"
+  default_puzzle: "unsorted"
+  snap_key: "<f8>"         # save one capture
+  burst_key: "<f7>"        # start/stop continuous recording
+  exit_key: "<f12>"
+  burst_fps: 10
